@@ -85,4 +85,4 @@ mvn exec:java "-Dexec.mainClass=App"
 
 **Md Aziz Rain**  
 Built under **NexVerix** — focusing on practical and real-world development. <br>
-GitHub: https://github.com/NexVerix   
+GitHub: https://github.com/mdazizdev/
