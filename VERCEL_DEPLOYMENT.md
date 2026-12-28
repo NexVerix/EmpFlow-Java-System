@@ -12,4 +12,4 @@ The application currently stores accounts and employees in `users.txt` and `empl
 
 ## Deploy
 
-Connect this repository to a Vercel project using the Container runtime. Vercel detects `Dockerfile.vercel` and builds the Java container. The Vercel Container Runtime is currently in beta and uses Fluid compute billing.
+The repository is linked to the Vercel project `empflow-java-system`. Vercel detects `Dockerfile.vercel` and builds the Java container. The Vercel Container Runtime is currently in beta and uses Fluid compute billing.
