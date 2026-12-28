@@ -10,9 +10,12 @@ import io.javalin.http.staticfiles.Location;
 
 public class App {
     public static void main(String[] args) {
+        String portValue = System.getenv("PORT");
+        int port = portValue == null || portValue.isBlank() ? 7070 : Integer.parseInt(portValue);
+
         Javalin app = Javalin.create(config -> {
             config.staticFiles.add("/public", Location.CLASSPATH);
-        }).start(7070);
+        }).start("0.0.0.0", port);
 
         // --- AUTHENTICATION ---
         app.post("/signup", ctx -> {
@@ -33,8 +36,6 @@ public class App {
         });
 
         // --- CRUD OPERATIONS ---
-
-        // CREATE
         app.post("/api/add", ctx -> {
             String employeeData = String.join("|",
                     ctx.formParam("id"), ctx.formParam("name"),
@@ -44,7 +45,6 @@ public class App {
             ctx.redirect("/dashboard.html");
         });
 
-        // READ
         app.get("/api/list", ctx -> {
             if (!Files.exists(Paths.get("employees.txt"))) {
                 ctx.result("");
@@ -53,8 +53,6 @@ public class App {
             ctx.result(Files.readString(Paths.get("employees.txt")));
         });
 
-        // DELETE
-        // DELETE ROUTE - Place this inside your main method
         app.post("/api/delete", ctx -> {
             String idToDelete = ctx.formParam("id");
 
@@ -65,20 +63,13 @@ public class App {
 
             Path path = Paths.get("employees.txt");
             if (Files.exists(path)) {
-                // Read all lines
                 List<String> lines = Files.readAllLines(path);
-
-                // Filter out the line that starts with the ID you want to delete
                 List<String> updatedLines = lines.stream()
                         .filter(line -> !line.startsWith(idToDelete + "|"))
-                        .collect(java.util.stream.Collectors.toList());
-
-                // Overwrite the file with the new list (using TRUNCATE_EXISTING to clear the
-                // old data)
+                        .toList();
                 Files.write(path, updatedLines, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
             }
 
-            // Send the user back to the dashboard to see the updated list
             ctx.redirect("/dashboard.html");
         });
     }
